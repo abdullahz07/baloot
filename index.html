@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>تعلّم البلوت</title>
-<meta name="claude:search" content="تطبيق عربي تفاعلي لتعليم أساسيات لعبة الورق السعودية البلوت (Baloot). فيه سبعة دروس قصيرة مع أسئلة، وتمارين سريعة على القطع والأبناط والمشاريع، ولعب كامل ضد الجهاز بثلاثة مستويات مع دبل وأشكل ومدرب ومراجعة للأخطاء. الشكل: طاولة مجلس حمراء بنقش السدو وورق مرسوم. Baloot trainer, belote learning game.">
+<meta name="claude:search" content="تطبيق عربي تفاعلي لتعليم أساسيات لعبة الورق السعودية البلوت (Baloot). فيه سبعة دروس قصيرة مع أسئلة، وتمارين سريعة على القطع والأبناط والمشاريع، ولعب كامل ضد الجهاز بثلاثة مستويات مع دبل وأشكل ومدرب ومراجعة للأخطاء، وقسم احتراف للفرنكة والتهريب والبرقية والتناغم مع الخوي. الشكل: طاولة مجلس حمراء بنقش السدو وورق مرسوم. Baloot trainer, belote learning game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
@@ -35,7 +35,7 @@ nav div{max-width:900px;margin:auto;display:flex}
 nav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:12px 4px;min-height:48px;font-weight:500}
 nav a[aria-current]{background:var(--sun);color:var(--ink);font-weight:600}
 </style>
-<nav aria-label="الأقسام"><div><a href="#learn">الدروس</a><a href="#drill">التمارين</a><a href="#play">العب</a></div></nav>
+<nav aria-label="الأقسام"><div><a href="#learn">الدروس</a><a href="#drill">التمارين</a><a href="#pro">الاحتراف</a><a href="#play">العب</a></div></nav>
 <main>
 <style>
 .hero{padding:26px 0 8px;display:grid;gap:6px;justify-items:center;text-align:center}
@@ -43,10 +43,10 @@ nav a[aria-current]{background:var(--sun);color:var(--ink);font-weight:600}
 .fan{position:relative;width:min(100%,520px);height:230px;direction:ltr;overflow:hidden;border-radius:14px 14px 0 0;background:var(--deep)}
 .fan .c{--w:104px;position:absolute;left:calc(50% - 52px);top:44px;transform-origin:50% 190%}
 .fan .sadu{position:absolute;inset:auto 0 0}
-#list{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-#list a{display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:14px 16px}
-#list h3{font-size:22px}#list span{font-size:14px;color:#5b464a}
-#list svg{width:34px;height:34px;flex:none}#list i{margin-inline-start:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--ok);flex:none}
+.list{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.list a{display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:14px 16px}
+.list h3{font-size:22px}.list span{font-size:14px;color:#5b464a}
+.list svg{width:34px;height:34px;flex:none}.list i{margin-inline-start:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--ok);flex:none}
 .sheet{background:#fff;color:var(--ink);border-radius:14px;padding:20px 18px 22px;margin-top:18px}
 .sheet h2{font-size:32px;margin-bottom:10px}.sheet li{margin-bottom:6px}.sheet ul{padding-inline-start:20px;margin:0 0 12px}
 .bar{height:8px;border-radius:4px;background:#ffffff40;margin-top:20px}.bar i{display:block;height:100%;border-radius:4px;background:var(--sun)}
@@ -67,9 +67,14 @@ nav a[aria-current]{background:var(--sun);color:var(--ink);font-weight:600}
  <div class="hero"><div class="fan" id="fan" aria-hidden="true"></div>
  <h1>تعلّم البلوت</h1><p>من أول ورقة إلى أول صكّة: سبعة دروس قصيرة، ثم تمارين، ثم صكّة كاملة ضد خصوم بثلاثة مستويات، ومدرب يراجع لعبك.</p>
  <a class="btn" id="go" style="text-decoration:none;display:grid;place-items:center" href="#lesson-1">ابدأ الدرس الأول</a></div>
- <ol id="list"></ol>
+ <ol id="list" class="list"></ol>
 </section>
 <section id="v-lesson" hidden></section>
+<section id="v-pro" hidden>
+ <h1 style="font-size:40px;margin:24px 0 6px">الاحتراف والتناغم</h1><p>كيف تتكلم مع خويك بالورق، وتفهم عليه، وتصيد عشرة الخصم.</p>
+ <ol id="plist" class="list"></ol>
+ <div class="sheet"><h2>مواقف ذكاء</h2><div class="seg" id="pk"></div><div id="pq"></div></div>
+</section>
 <section id="v-drill" hidden>
  <div class="sheet"><h2>تمارين سريعة</h2><div class="seg" id="kinds"></div><div id="dq"></div></div>
 </section>
@@ -172,6 +177,22 @@ function advBid(h,up,round,pend){
  const op=(round===1?[su(up)]:SU.filter(s=>s!==su(up))).map(s=>({s,v:hokV(w,s)})).sort((a,b)=>b.v-a.v)[0];
  if(op.v>=(round===1?7:6.3))return{a:'hok',s:op.s,why:`عندك ${SN[op.s]} قوي مع ورقة المشترى: مناسبة للحكم ${SN[op.s]}.`};
  return{a:'pass',why:'ما عندك ولد أو تسعة مع ثلاث أوراق من نفس النوع وسند كافٍ، ولا إكك تكفي للصن: قل بس.'}}
+// لغة الخوي: التهريب والبرقية
+const BR={S:'C',C:'S',H:'D',D:'H'},DK4=()=>[[],[],[],[]],red=s=>/H|D/.test(s);
+function wish(G,p){const d=(G.dc||[])[p]||[];if(!d.length)return null;const a=d[0],b=d[1],s=su(a.c),other=x=>red(x)?['S','C']:['H','D'];let ss,why;
+ if(rk(a.c)==='A'){ss=[s];why=`برقية: رمى ${nm(a.c)}، يعني معه بقية ${SN[s]} القوية`}
+ else if(b&&su(b.c)===s&&OS.indexOf(rk(b.c))>OS.indexOf(rk(a.c))){ss=[s];why=`طلع من تحت لفوق في ${SN[s]}، يعني يبغى ${SN[s]} نفسه`}
+ else if((b&&su(b.c)===BR[s])||a.l===BR[s]){ss=other(s);why=`ما يبغى ${red(s)?'الأحمر':'الأسود'}، يعني يبغى ${red(s)?'الأسود':'الأحمر'}`}
+ else{ss=[BR[s]];why=`هرّب ${SN[s]}، يعني يبغى أخوه ${SN[BR[s]]}`}
+ ss=ss.filter(x=>x!==G.t);return ss.length?{ss,why}:null}
+function team(G,p){const h=G.h[p],m=(p+2)%4,ok=legal(h,G.tr,G.t,G.seen,G.lock).ok;
+ if(!G.tr.length){const w=wish(G,m);return w?ok.filter(c=>w.ss.includes(su(c))):[]}
+ const L=su(G.tr[0].c),b=best(G.tr,G.t);if(ok.length<2||su(ok[0])===L&&ok.every(c=>su(c)===L)||b.p!==m||!(G.tr.length===3||boss(b.c,G.t,G.seen))||((G.dc||[])[p]||[]).length)return[];
+ for(const x of SU){if(x===G.t||x===L)continue;const r=h.filter(c=>su(c)===x).map(rk);if(!r.includes('A'))continue;
+  if(r.includes('10')&&r.includes('K')&&r.length>3)return[x+'A'];
+  if(r.includes('10')||r.includes('K')){const q=BR[x];if(q===G.t||q===L)continue;const lo=ok.filter(c=>su(c)===q&&!/^(A|10)$/.test(rk(c))).sort((a,b)=>OS.indexOf(rk(a))-OS.indexOf(rk(b)));if(lo.length)return[lo[0]]}}
+ return[]}
+function smart(G,p,N){const c=team(G,p),v=evPlay(G,p,N),k=top1(v);if(!c.length)return k;const b=c.reduce((x,y)=>v[y]>v[x]?y:x);return v[k]-v[b]<2.5?b:k}
 function advise(G,p){
  const t=G.t,h=G.h[p],tr=G.tr,seen=[...G.seen,...h],ok=legal(h,tr,t,G.seen,G.lock).ok,val=c=>pt(c,t)*10+st(c,t,su(c))+(su(c)===t?60:0),low=a=>[...a].sort((x,y)=>val(x)-val(y))[0];
  if(ok.length===1)return{c:ok[0],why:'هذي الورقة الوحيدة المسموحة.'};
@@ -186,7 +207,7 @@ function advise(G,p){
  if(up.length&&!mate){if(last)return{c:up[0],why:'أنت آخر واحد: كُلها بأصغر ورقة تكفي.'};
   const x=up.find(c=>boss(c,t,G.seen))||up.find(c=>su(c)===t);if(x)return{c:x,why:su(x)===t&&L!==t?'اقطع بالحكم وخذ الأكلة.':'هذي أكبر الباقي: خذ الأكلة.'}}
  return{c:low(ok),why:mate?'خويك آكل حاليًا، فالعب الصغيرة.':'ما تضمن الأكلة، فالعب أرخص ورقة ولا تعطِ الخصم أبناط.'}}
-const NG=(us=0,th=0,d=Math.random()*4|0,hist=[])=>{const k=deck(),h=[0,1,2,3].map(i=>sort(k.slice(i*5,i*5+5)));return{v:2,hist,x:1,lock:false,ask:[],dbr:-1,vd:[[],[],[],[]],kn:[[],[],[],[]],ut:-1,wt:-1,rev:[],us,th,d,ph:'bid',h,up:k[20],stock:k.slice(21),round:1,n:0,turn:(d+1)%4,bids:['','','',''],pend:null,left:0,t:null,b:-1,tr:[],seen:[],won:[0,0],ab:[0,0],pl:[],pw:-1,bal:[0,0],say:'',res:null}};
+const NG=(us=0,th=0,d=Math.random()*4|0,hist=[])=>{const k=deck(),h=[0,1,2,3].map(i=>sort(k.slice(i*5,i*5+5)));return{v:2,hist,x:1,lock:false,ask:[],dbr:-1,dc:[[],[],[],[]],vd:[[],[],[],[]],kn:[[],[],[],[]],ut:-1,wt:-1,rev:[],us,th,d,ph:'bid',h,up:k[20],stock:k.slice(21),round:1,n:0,turn:(d+1)%4,bids:['','','',''],pend:null,left:0,t:null,b:-1,tr:[],seen:[],won:[0,0],ab:[0,0],pl:[],pw:-1,bal:[0,0],say:'',res:null}};
 function prep(G){const t=G.t;G.pl=G.h.map(h=>projs(h,t));let w=-1,bp;for(let i=1;i<=4;i++){const q=(G.d+i)%4,x=G.pl[q][0];if(x&&(!bp||x.v>bp.v||(x.v===bp.v&&(x.q>bp.q||(x.q===bp.q&&x.top>bp.top))))){bp=x;w=q%2}}G.pw=w;
  G.kq=t?G.h.findIndex(h=>h.includes(t+'K')&&h.includes(t+'Q')):-1}
 function take(G,p,t){G.t=t;G.b=p;let k=0;for(let i=1;i<=4;i++){const q=(G.d+i)%4,n=q===p?2:3;G.h[q].push(...G.stock.slice(k,k+n));k+=n}G.h[p].push(G.up);G.kn[p]=[G.up];G.h=G.h.map(h=>sort(h,t));prep(G);
@@ -203,7 +224,7 @@ function bid(G,p,a,s){
  G.bids[p]='بس';G.turn=(p+1)%4;
  if(G.pend){if(!--G.left)take(G,G.pend.p,G.pend.s);return}
  if(++G.n===4){G.round=2;G.bids=['','','','']}if(G.n===8)G.ph='void'}
-function play(G,p,c){G.h[p]=G.h[p].filter(x=>x!==c);G.tr.push({p,c});G.turn=(p+1)%4;if(G.tr.length>1&&su(c)!==su(G.tr[0].c))G.vd[p].push(su(G.tr[0].c));
+function play(G,p,c){G.h[p]=G.h[p].filter(x=>x!==c);G.tr.push({p,c});G.turn=(p+1)%4;if(G.tr.length>1&&su(c)!==su(G.tr[0].c)){const l=su(G.tr[0].c);G.vd[p].push(l);if(su(c)!==G.t&&best(G.tr.slice(0,-1),G.t).p===(p+2)%4)(G.dc||(G.dc=DK4()))[p].push({c,l})}
  let m='';if(G.kq===p&&su(c)===G.t&&/K|Q/.test(rk(c))&&!G.h[p].some(x=>su(x)===G.t&&/K|Q/.test(rk(x)))){const inH=G.pw===p%2&&G.pl[p].some(x=>x.n===100&&x.cs.includes(G.t+'K')&&x.cs.includes(G.t+'Q'));if(!inH){G.bal[p%2]=2;m='بلوت! شايب وبنت الحكم = نقطتين. '}}
  return m}
 function close(G){const b=best(G.tr,G.t);let n=G.tr.reduce((a,x)=>a+pt(x.c,G.t),0);G.won[b.p%2]++;const last=G.won[0]+G.won[1]===8;if(last)n+=10;G.ab[b.p%2]+=n;G.seen.push(...G.tr.map(x=>x.c));G.tr=[];G.turn=b.p;
@@ -212,7 +233,7 @@ function close(G){const b=best(G.tr,G.t);let n=G.tr.reduce((a,x)=>a+pt(x.c,G.t),
  return{p:b.p,c:b.c,n,last}}
 // محاكاة: نوزّع الأوراق المجهولة عشوائيًا حسب ما يعرفه اللاعب فقط، ونكمل اللعب
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},ALL=SU.flatMap(s=>RK.map(r=>s+r));
-const cl=G=>({...G,h:G.h.map(x=>[...x]),tr:[...G.tr],seen:[...G.seen],won:[...G.won],ab:[...G.ab],bal:[...G.bal],bids:[...G.bids],vd:G.vd.map(x=>[...x]),kn:G.kn.map(x=>[...x]),ask:[...G.ask]});
+const cl=G=>({...G,h:G.h.map(x=>[...x]),tr:[...G.tr],seen:[...G.seen],won:[...G.won],ab:[...G.ab],bal:[...G.bal],bids:[...G.bids],dc:(G.dc||DK4()).map(x=>[...x]),vd:G.vd.map(x=>[...x]),kn:G.kn.map(x=>[...x]),ask:[...G.ask]});
 function guess(G,p){const out=new Set([...G.h[p],...G.seen,...G.tr.map(x=>x.c)]),O=[0,1,2,3].filter(q=>q!==p),need=O.map(q=>G.h[q].length);
  for(let k=0;k<12;k++){const h=[[],[],[],[]];h[p]=[...G.h[p]];const used=new Set(out);for(const q of O)for(const c of G.kn[q])if(!used.has(c)){h[q].push(c);used.add(c)}
   const el=c=>O.filter(q=>k>10||!G.vd[q].includes(su(c))),rest=shuf(ALL.filter(c=>!used.has(c))).sort((a,b)=>el(a).length-el(b).length);let ok=true;
@@ -282,21 +303,49 @@ const L=[
 {t:'الدبل والقهوة',d:'مضاعفة النقاط، وأول نصائح اللعب',i:'C',s:[
  {h:'سلم المضاعفة في الحكم',b:`<table><tr><th>تقول</th><th>من يقولها</th><th>اللعب بـ</th></tr><tr><td><b>دبل</b></td><td>الخصم</td><td>32</td></tr><tr><td><b>ثري</b></td><td>المشتري</td><td>48</td></tr><tr><td><b>فور</b></td><td>الخصم</td><td>64</td></tr><tr><td><b>قهوة</b></td><td>المشتري</td><td>الصكّة كاملة</td></tr></table><p>مع الدبل، الفائز يأخذ كل النقاط والخسران ما له شيء.</p><p>صاحب الدبل أو الفور يحدد: <b>مفتوح</b>، أو <b>مقفول</b> يعني ما أحد يبدأ أكلة بالحكم إلا إذا كل يده حكم. المشاريع تتضاعف مرة واحدة فقط، والبلوت يبقى 2.</p><p>في الصن الدبل فقط (52)، وبشرط أن فريقًا فوق 100 والثاني تحتها.</p>`},
  {h:'خمس نصائح للمبتدئ',b:`<ul><li>إذا فريقك اشترى حكم، ابدأ بسحب الحكم من الخصوم.</li><li>خويك آكل؟ عطه أبناط: عشرة أو شايب.</li><li>الخصم آكل؟ ارمِ أصغر ورقة عندك.</li><li>عدّ الحكم اللي نزل: 8 أوراق فقط.</li><li>لا تشتري على ورقة واحدة قوية بدون سند.</li></ul><div class="note">القوانين تختلف قليلًا بين المجالس والبطولات، فاتفق عليها قبل اللعب.</div>`}],
- q:[['من يقول «دبل»؟',['خصم المشتري','المشتري','الموزع'],'الدبل تحدٍّ من الخصم للمشتري.'],['خويك آكل الأكلة وأنت آخر واحد ولك الحرية. ترمي؟',['عشرة','سبعة'],'أعطه أبناط، لأنها محسوبة لفريقكم.'],['قهوة تعني؟',['اللعب على الصكّة كاملة','مضاعفة مرتين','استراحة'],'الفائز فيها يكسب الصكّة كلها.']]}];
+ q:[['من يقول «دبل»؟',['خصم المشتري','المشتري','الموزع'],'الدبل تحدٍّ من الخصم للمشتري.'],['خويك آكل الأكلة وأنت آخر واحد ولك الحرية. ترمي؟',['عشرة','سبعة'],'أعطه أبناط، لأنها محسوبة لفريقكم.'],['قهوة تعني؟',['اللعب على الصكّة كاملة','مضاعفة مرتين','استراحة'],'الفائز فيها يكسب الصكّة كلها.']]},
+{t:'الفرنكة',d:'امسك الإكة وصِد العشرة',i:'H',s:[
+ {h:'وش هي الفرنكة؟',b:`<p>معك الإكة والشايب، والعشرة مع غيرك. بدل ما تأكل بالإكة، <b>تلعب الشايب وتمسك الإكة</b>.</p>${cards(['HA','HK'])}<p>إذا مشى الشايب، تكسب أكلتين: واحدة به، والثانية بالإكة وقد تطيح معها العشرة (10 أبناط). لو بدأت بالإكة، يرمي الخصم ورقة صغيرة، وتبقى العشرة أقوى من شايبك.</p>`},
+ {h:'جرّب: وين العشرة؟',w:'frk'},
+ {h:'متى تتفرنك، ومتى لا',b:`<p><b>تفرنك إذا:</b></p><ul><li>أنت آخر لاعب والعشرة ما نزلت: الشايب مضمون.</li><li>اللي بعدك مقطوع من النوع في الصن.</li><li>خسارة الأكلة ما تضيّع الجولة.</li></ul><p><b>كُل بالإكة إذا:</b></p><ul><li>العشرة نزلت على الطاولة: خذها.</li><li>العشرة معروفة مع اللاعب اللي بعدك، من مشروع مثلًا.</li><li>تحتاج أكلة وحدة تنقذ الجولة.</li></ul><div class="note">في الحكم الفرنكة أخطر، لأن الإكة اللي تمسكها ممكن تنقطع بالحكم.</div>`}],
+ q:[['معك إكة وشايب هاص، وأنت آخر لاعب، والعشرة ما نزلت. وش تلعب؟',['الشايب','الإكة'],'ما بعدك أحد، والشايب ما تغلبه إلا العشرة أو الإكة.'],['نفس اليد، والخصم نزّل عشرة هاص قبلك. وش تلعب؟',['الإكة','الشايب'],'هذي هي الصيدة: خذ العشرة بالإكة.'],['ليش الفرنكة أخطر في الحكم؟',['الإكة ممكن تنقطع','الشايب يصير أضعف','ما تنحسب الأبناط'],'كلما أخّرت الإكة زاد احتمال أن الخصم يقطعها.']]},
+{t:'التهريب: كلّم خويك',d:'ارمِ ورقة تطلب بها نوعًا',i:'D',s:[
+ {h:'الورقة رسالة',b:`<p>خويك آكل وما عندك النوع المطلوب؟ رميتك هنا مو عشوائية، هي <b>رسالة</b> تقول له وين يروح بعدها. هذا هو التهريب.</p><p>الأساس: كل نوع له <b>أخ</b> من نفس اللون.</p>${cards(['H7','D7'])}${cards(['S7','C7'])}<p>هاص أخو ديمن، وسبيت أخو شيرية.</p>`},
+ {h:'القواعد الأربع',b:`<table><tr><th>رميت</th><th>يعني تبغى</th></tr><tr><td>ورقة هاص</td><td><b>ديمن</b> (أخوه)، والعكس</td></tr><tr><td>ورقة سبيت</td><td><b>شيرية</b> (أخوه)، والعكس</td></tr><tr><td>هاص ثم ديمن، أو أخو النوع الملعوب</td><td><b>اللون الثاني</b></td></tr><tr><td>صغيرة ثم أكبر منها من نفس النوع</td><td><b>نفس النوع</b> (من تحت لفوق)</td></tr></table><div class="note">هذي أشهر الطرق، والاتفاق يختلف بين الأخوياء. اتفق مع خويك قبل الصكّة، والكلام يكون بالورق فقط: الإشارة باليد أو الوجه غش.</div>`},
+ {h:'لا تخرب يدك',b:`<ul><li>لا تهرّب <b>إكة أو عشرة</b> من النوع اللي ما تبغاه.</li><li>لا تكشف العشرة: خل معها ورقة تحميها من إكة الخصم، ويسمونها <b>مردوفة</b>.</li><li>أول تهريبة هي الأهم، فلا ترمها بدون تفكير.</li><li>خصمك يقرأ تهريبك بعد. إذا كان النوع ما يستاهل، ارمِ شيئًا ما يفضح يدك.</li></ul>${cards(['D10','D8'])}<p>عشرة مردوفة: إذا بدأ الخصم بالإكة، ترمي الثمانية وتسلم العشرة.</p>`}],
+ q:[['خويك آكل بإكة سبيت، ورميت له سبعة هاص. وش طلبت؟',['ديمن','هاص','شيرية'],'التهريب يطلب الأخ: هاص يطلب ديمن.'],['خويك هرّب ثمانية شيرية، والملعوب هاص. وش يبغى؟',['سبيت','شيرية','ديمن'],'أخو الشيرية هو السبيت.'],['خويك هرّب سبعة ديمن ثم تسعة ديمن. وش يبغى؟',['ديمن','هاص','سبيت'],'من تحت لفوق في نفس النوع = يبغاه هو.']]},
+{t:'البرقية ورد الجواب',d:'خويك رمى إكة، وش يقصد؟',i:'S',s:[
+ {h:'البرقية',b:`<p>أنت آكل، وخويك رمى لك <b>إكة</b> من نوع ثاني. ما هي غلطة، هذي برقية: «معي العشرة وبقية النوع، تعال فيه».</p>${cards(['DA'])}<p>الجواب: العب <b>ديمن</b> على طول. وترسلها أنت فقط إذا معك العشرة والشايب وراها.</p>`},
+ {h:'كيف ترد على خويك',b:`<ul><li>صارت البداية عندك؟ العب النوع اللي طلبه قبل ما تروح اليد منك.</li><li>ما عندك أكلة مضمونة؟ روح له <b>بأكبر ورقة</b> من النوع المطلوب.</li><li>عندك أكلات مضمونة؟ خذها أول إذا كانت العودة لك صعبة، ثم روح له.</li><li>ما عندك النوع المطلوب؟ تجنّب على الأقل النوع اللي هرّبه.</li></ul>`},
+ {h:'أبناط أو رسالة؟',b:`<p>خويك آكل وعندك خياران:</p><ul><li><b>دسم:</b> ترمي له عشرة أو شايب وتزيد الأبناط.</li><li><b>تهريب:</b> ترمي صغيرة وتطلب نوعًا.</li></ul><p>القاعدة: أول اللعب <b>الرسالة</b> أغلى، لأنها توجه بقية الأكلات. آخر اللعب <b>الأبناط</b> أغلى.</p>`}],
+ q:[['أنت آكل، وخويك رمى إكة شيرية. وش تلعب بعدها؟',['شيرية','سبيت','ديمن'],'البرقية تطلب نفس النوع.'],['متى ترسل برقية؟',['معك العشرة والشايب ورا الإكة','معك الإكة لحالها','معك ثلاث سبعات'],'بدون العشرة تخسر الإكة وتوهّم خويك.'],['باقي أكلة وحدة وخويك آكل. ترمي؟',['عشرة','سبعة'],'ما بقى شيء تطلبه، فعطه الأبناط.']]},
+{t:'التنسيق في الحكم',d:'من يسحب، ومن يقطع',i:'C',s:[
+ {h:'فريقكم اشترى',b:`<ul><li>المشتري يسحب الحكم من الخصوم، والخوي <b>يساعده</b>: صارت البداية عندك؟ العب حكم.</li><li>انتهى حكم الخصوم؟ وقفوا السحب، وخلوا حكمكم للقطع.</li><li>معك إكة خارجية؟ العبها بدري قبل ما ينقطع نوعها.</li></ul>`},
+ {h:'الخصم اشترى',b:`<ul><li>لا تبدأ بالحكم في الغالب، لأنك تخدم المشتري.</li><li>عندك ورقة وحدة من نوع؟ العبها، وإذا رجع لك خويك فيه <b>تقطع</b>.</li><li>خويك مقطوع من نوع؟ العبه له، يقطع بحكم صغير ويضعف المشتري.</li></ul>`},
+ {h:'إكَه: وفّر حكم خويك',b:`<p>تبدأ بأكبر ورقة <b>باقية</b> من نوعها وهي غير الإكة؟ قل «إكَه». خويك المقطوع ما يلزمه القطع، ويرمي لك أبناط أو تهريبة.</p>${cards(['H10'])}<p>إكة هاص نزلت من قبل، فالعشرة صارت هي الإكَه.</p>`}],
+ q:[['خويك اشترى حكم، وصارت البداية عندك ومعك حكم. الغالب تلعب؟',['حكم','ورقة عشوائية','عشرة مكشوفة'],'تساعده في سحب حكم الخصوم.'],['الخصم اشترى حكم. تبدأ بالحكم؟',['غالبًا لا','دائمًا نعم'],'البدء بالحكم يخدم المشتري في أغلب الأيدي.'],['وش فائدة كلمة «إكَه»؟',['خويك ما يلزمه القطع','تضاعف الأبناط','تنهي الجولة'],'يوفر حكمه ويرمي لك ورقة تفيدكم.']]},
+{t:'العدّ وقراءة الخصم',d:'اعرف وش باقي ومع من',i:'S',s:[
+ {h:'عدّ بالتدريج',b:`<ol><li>ابدأ بالحكم فقط: 8 أوراق، اطرح اللي معك واللي نزل.</li><li>أضف الإكك والعشرات الأربع.</li><li>بعدها تابع مين انقطع من أي نوع.</li></ol><div class="note">مثال: معك 3 حكم ونزل 4، باقي ورقة وحدة. إذا هي الولد فانتبه، وإذا هي سبعة فأنت المسيطر.</div>`},
+ {h:'كل رمية تكشف سر',b:`<ul><li>ما تابع النوع؟ ما عنده منه أبدًا.</li><li>لعب عشرته تحت إكة خصمه؟ غالبًا كانت وحيدة.</li><li>المشتري سكت عن سحب الحكم؟ ممكن حكمه ناقص الولد أو التسعة.</li><li>المشروع المكشوف يعطيك 3 أوراق أو أكثر بالاسم: احفظها.</li></ul>`},
+ {h:'خطة قبل أول ورقة',b:`<ol><li>كم أكلة مضمونة معي؟</li><li>أي نوع أقدر أمشّيه بعد ما تطلع إكته؟</li><li>وش الرسالة اللي أبغى توصل لخويي؟</li><li>كم نحتاج؟ المشتري لازم نقاطه تزيد على نقاط الخصم.</li></ol>`}],
+ q:[['معك 2 حكم ونزل 5. كم باقي مع غيرك؟',['1','3','2'],'8 − 2 − 5 = 1.'],['الخصم رمى ديمن على سبيت في الصن. وش عرفت؟',['ما عنده سبيت','ما عنده ديمن','عنده إكة سبيت'],'لو عنده سبيت كان لازم يتابع.'],['أول شيء تتعلم عدّه؟',['أوراق الحكم','السبعات','البنات'],'ثمان أوراق فقط، وتأثيرها الأكبر.']]}];
+const N1=7;
 
-function list(){const f=L.findIndex((_,i)=>!done[i]);$('list').innerHTML=L.map((l,i)=>`<li><a href="#lesson-${i+1}"><svg viewBox="0 0 24 24" style="color:${/H|D/.test(l.i)?'#c8102e':'#1d1013'}"><use href="#${l.i}"/></svg><div><h3>${l.t}</h3><span>${l.d}</span></div><i>${done[i]?'تم':''}</i></a></li>`).join('');
+function list(){const f=L.findIndex((_,i)=>i<N1&&!done[i]);const row=(l,i)=>`<li><a href="#lesson-${i+1}"><svg viewBox="0 0 24 24" style="color:${/H|D/.test(l.i)?'#c8102e':'#1d1013'}"><use href="#${l.i}"/></svg><div><h3>${l.t}</h3><span>${l.d}</span></div><i>${done[i]?'تم':''}</i></a></li>`;$('list').innerHTML=L.slice(0,N1).map(row).join('');$('plist').innerHTML=L.slice(N1).map((l,i)=>row(l,i+N1)).join('');
  $('go').href=f<0?'#play':'#lesson-'+(f+1);$('go').textContent=f<0?'خلصت الدروس، ادخل اللعب':f?'كمّل: '+L[f].t:'ابدأ الدرس الأول'}
 let li=0,sp=0,ans={};
-function lesson(){const l=L[li],n=l.s.length+l.q.length,x=l.s[sp],V=$('v-lesson');
+function lesson(){const l=L[li],n=l.s.length+l.q.length,x=l.s[sp],nxl=li!==N1-1&&li<L.length-1,V=$('v-lesson');
  let b;if(x)b=`<h2>${x.h}</h2>${x.b||'<div id="w"></div>'}`;
  else if(sp<n){const q=l.q[sp-l.s.length],o=ans.o||(ans.o=q[1].map((_,i)=>i).sort(()=>Math.random()-.5));b=`<h2>${q[0]}</h2><div class="opts">${o.map(i=>`<button type="button" data-a="${i}" ${ans.p!=null?'disabled':''} class="${ans.p!=null?i===0?'y':i===ans.p?'n':'':''}">${q[1][i]}</button>`).join('')}</div>${ans.p!=null?`<div class="fb ${ans.p===0?'y':''}">${ans.p===0?'صح! ':'مو هذي. '}${q[2]}</div>`:''}`}
- else b=`<h2>خلصت: ${l.t}</h2><p>${li<L.length-1?'الدرس الجاي: <b>'+L[li+1].t+'</b>.':'كذا عندك كل الأساسيات. ثبّتها بالتمارين أو ادخل اللعب مع المدرب.'}</p>`;
- V.innerHTML=`<div class="bar"><i style="width:${sp/n*100}%"></i></div><div class="top"><a href="#learn">كل الدروس</a><span>${l.t}</span></div><div class="sheet">${b}</div><div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn alt" id="bk" ${sp?'':'disabled'}>السابق</button>${sp<n?`<button class="btn" id="nx" ${!x&&ans.p==null?'disabled':''}>التالي</button>`:`<a class="btn" style="text-decoration:none" href="${li<L.length-1?'#lesson-'+(li+2):'#play'}">${li<L.length-1?'الدرس التالي':'ادخل اللعب'}</a>`}</div>`;
+ else b=`<h2>خلصت: ${l.t}</h2><p>${nxl?'الدرس الجاي: <b>'+L[li+1].t+'</b>.':li>=N1?'كذا خلصت دروس الاحتراف. ثبّتها في «مواقف ذكاء»، ثم العب وراقب تهريب خويك.':'كذا عندك كل الأساسيات. ثبّتها بالتمارين أو ادخل اللعب مع المدرب.'}</p>`;
+ V.innerHTML=`<div class="bar"><i style="width:${sp/n*100}%"></i></div><div class="top"><a href="${li<N1?'#learn':'#pro'}">كل الدروس</a><span>${l.t}</span></div><div class="sheet">${b}</div><div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn alt" id="bk" ${sp?'':'disabled'}>السابق</button>${sp<n?`<button class="btn" id="nx" ${!x&&ans.p==null?'disabled':''}>التالي</button>`:`<a class="btn" style="text-decoration:none" href="${nxl?'#lesson-'+(li+2):'#play'}">${nxl?'الدرس التالي':'ادخل اللعب'}</a>`}</div>`;
  $('bk').onclick=()=>{sp--;ans={};lesson()};if($('nx'))$('nx').onclick=()=>{sp++;ans={};if(sp===n){done[li]=1;save()}lesson();scrollTo(0,0)};
  V.querySelectorAll('[data-a]').forEach(e=>e.onclick=()=>{ans.p=+e.dataset.a;lesson()});
  if(x&&x.w)W[x.w]($('w'))}
 const seg=(el,o,cur,f)=>{el.innerHTML=o.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>f(b.dataset.k))};
 const W={
+ frk(el,k='l'){const T={l:['الخصم يسارك (لعب قبلك)','الشايب يمشي! وبعدها تلعب الإكة وتطيح عشرته إذا ما عنده غيرها من النوع.',['HK','HA'],1],r:['الخصم يمينك (بعدك)','ياكل شايبك بالعشرة. هذي مخاطرة الفرنكة، وتبقى إكتك معك لأكلة ثانية.',['H10'],0],m:['خويك','الشايب يمشي، والعشرة أصلًا عند فريقك.',['HK','HA'],1]},e=T[k];
+  el.innerHTML=`<p>صن. خويك بدأ بسبعة هاص، ويسارك رمى ثمانية. لعبت أنت <b>الشايب</b> ومسكت الإكة. وين العشرة؟</p><div class="seg"></div><div class="trk"><div>${card('H7')}<span>خويك</span></div><div>${card('H8')}<span>اللي يسارك</span></div><div>${card('HK')}<span>أنت</span></div><div>${card(k==='r'?'H10':'H9')}<span>اللي يمينك</span></div></div><div class="fb ${e[3]?'y':''}">${e[1]}</div><p>تقريبًا في اثنتين من ثلاث حالات الفرنكة تنجح. واللعب بالإكة أضمن للأكلة هذي، لكنه يترك العشرة أقوى من شايبك.</p>`;seg(el.querySelector('.seg'),Object.keys(T).map(x=>[x,T[x][0]]),k,x=>W.frk(el,x))},
  order(el,m='sun'){el.innerHTML='<div class="seg"></div><p>من الأقوى إلى الأضعف، وتحت كل ورقة أبناطها:</p><div class="ord"></div>';seg(el.firstChild,[['sun','صن'],['hok','حكم (سبيت)']],m,k=>W.order(el,k));
   const h=m==='hok';el.lastChild.innerHTML=[...(h?OH:OS)].reverse().map(r=>`<div>${card('S'+r)}<strong>${(h?PH:PS)[r]}</strong>${RN[r]}</div>`).join('')},
  proj(el,k='3'){const E={3:['سرا','ثلاث أوراق متسلسلة',['HK','HQ','HJ'],4,2],50:['خمسين','أربع أوراق متسلسلة',['CJ','C10','C9','C8'],10,5],100:['مئة','خمس متسلسلة، أو أربع متشابهة من: شايب، بنت، ولد، عشرة (وأربع إكك في الحكم)',['DA','DK','DQ','DJ','D10'],20,10],400:['أربع مئة','أربع إكك في الصن',['SA','HA','CA','DA'],40,'—']},e=E[k];
@@ -321,12 +370,30 @@ const D={
  proj(el,next,hit){const none=Math.random()<.2;let h,p,t;do{t=Math.random()<.5?null:pick(SU);h=sort(deck().slice(0,8));if(!none){const s=pick(SU),n=pick([3,4,5]),i=Math.random()*(9-n)|0,z=RK.slice(i,i+n).map(r=>s+r);h=sort([...new Set([...z,...h])].slice(0,8));if(Math.random()<.2){const r=pick(['A','K','Q','J','10']);h=sort([...new Set([...SU.map(q=>q+r),...h])].slice(0,8))}}p=projs(h,t)}while(none?p.length:p.length!==1);
   h.sort((a,b)=>SU.indexOf(su(a))-SU.indexOf(su(b))||RK.indexOf(rk(a))-RK.indexOf(rk(b)));
   const o=['سرا','خمسين','مئة','أربع مئة','ما فيه مشروع'];ask(el,'وش المشروع في هذي اليد؟',`<p>${mode(t)}.</p>${cards(h)}`,o,p[0]?PN[p[0].n]:o[4],p[0]?p[0].cs.map(nm).join('، ')+` = ${PN[p[0].n]}، قيمتها ${p[0].v}.`:'ما فيه ثلاث متسلسلة من نفس النوع ولا أربع متشابهة.',next,hit)}};
+const small=['7','8','9','J','Q'],mix=a=>shuf([...a]);
+Object.assign(D,{
+ wish(el,next,hit){const l=pick(SU),oth=red(l)?['S','C']:['H','D'],k=pick(['sib','sib','bro','up','bar','two']);let d;const s=pick(oth);
+  if(k==='sib')d=[s+pick(small)];if(k==='bro')d=[BR[l]+pick(small)];if(k==='bar')d=[s+'A'];if(k==='two'){d=[s+pick(small),BR[s]+pick(small)]}if(k==='up'){const i=Math.random()*3|0;d=[s+OS[i],s+OS[i+1+(Math.random()*(3-i)|0)]]}
+  const w=wish({dc:[[],[],d.map(c=>({c,l})),[]],t:null},2),nmw=x=>x.length>1?(red(x[0])?'الأحمر (هاص أو ديمن)':'الأسود (سبيت أو شيرية)'):SN[x[0]];
+  ask(el,'وش يبغى خويك؟',`<p>اللعب <b>صن</b>. أكلت أنت بـ<b>${SN[l]}</b>${d.length>1?' مرتين':''}، وخويك ما عنده ${SN[l]} ورمى${d.length>1?' بالترتيب (من اليسار)':''}:</p>${cards(d)}`,[...SU.map(x=>SN[x]),nmw(['H','D']),nmw(['S','C'])],nmw(w.ss),w.why+'.',next,hit)},
+ send(el,next,hit){const l=pick(SU),oth=red(l)?['S','C']:['H','D'],x=pick(oth),q=BR[x],h=[x+'A',x+'K',x+pick(['8','9']),...mix(small).slice(0,2).map(r=>q+r),BR[l]+'10',BR[l]+pick(['7','8'])],good=h.filter(c=>su(c)===q);h.sort((a,b)=>SU.indexOf(su(a))-SU.indexOf(su(b))||OS.indexOf(rk(b))-OS.indexOf(rk(a)));
+  el.innerHTML=`<p>اللعب <b>صن</b>، وفي أوله. خويك آكل بـ<b>إكة ${SN[l]}</b> وما عندك ${SN[l]}. تبغاه يجيك في <b>${SN[x]}</b>. وش ترمي؟</p><div class="pick">${cards(h,'','button')}</div>`;const bs=[...el.querySelectorAll('.pick .c')];
+  bs.forEach(b=>b.onclick=()=>{const c=b.dataset.c,ok=good.includes(c);bs.forEach(z=>{z.disabled=true;z.classList.add(good.includes(z.dataset.c)?'y':'off')});if(!ok)b.classList.add('n');fin(el,ok,(ok?'':c===x+'A'?'الإكة برقية تقول «معي العشرة»، والعشرة مو معك. ':su(c)===x?`رمية ${SN[x]} تطلب أخوه ${SN[q]}. `:rk(c)==='10'?'خسرت عشرة قوية وأرسلت رسالة ثانية. ':'هذي أخو النوع الملعوب، فتطلب اللون الثاني بدون تحديد، وتكشف عشرتك. ')+`ورقة صغيرة من ${SN[q]} تطلب أخوه ${SN[x]}.`,next,hit)})},
+ frank(el,next,hit){const s=pick(SU),k=Math.random()*4|0,C=r=>s+r,q=[
+   {tr:[[1,'7'],[2,'8'],[3,'Q']],n:'أنت آخر لاعب، والعشرة ما نزلت.',a:'K',w:'ما بعدك أحد: الشايب ياكل أكيد، وتبقى الإكة تصيد العشرة.'},
+   {tr:[[1,'7'],[2,'8'],[3,'10']],n:'أنت آخر لاعب.',a:'A',w:'العشرة قدامك: خذها بالإكة، والشايب ما يقدر عليها.'},
+   {tr:[[2,'7'],[3,'9']],n:`اللي يمينك يلعب بعدك، وما تابع ${SN[s]} في أكلة سابقة.`,a:'K',w:'اللي بعدك مقطوع من النوع وفي الصن ما فيه قطع: الشايب مضمون.'},
+   {tr:[[2,'7'],[3,'8']],n:`اللي يمينك يلعب بعدك، وكشف سرا ${SN[s]}: عشرة، تسعة، ثمانية.`.replace('ثمانية','ثمانية'),a:'A',w:'العشرة معروفة معه وبعدك: الشايب بيروح لها، فكُل بالإكة.'}][k];
+  if(k===3){q.n=`اللي يمينك يلعب بعدك، وكشف سرا ${SN[s]}: ولد، عشرة، تسعة.`}
+  ask(el,'معك الإكة والشايب. وش تلعب؟',`<p>اللعب <b>صن</b>. ${q.n}</p>${trick(q.tr.map(([p,r])=>({p,c:C(r)})))}<p>يدك من ${SN[s]}:</p>${cards([C('A'),C('K')])}`,['الشايب (أتفرنك)','الإكة (آكل مضمون)'],q.a==='K'?'الشايب (أتفرنك)':'الإكة (آكل مضمون)',q.w,next,hit)}});
+let pk='wish',ps=[0,0];
+function pdrill(){seg($('pk'),[['wish','وش يبغى خويك؟'],['send','كلّم خويك'],['frank','تتفرنك؟']],pk,k=>{pk=k;ps=[0,0];pdrill()});$('pq').innerHTML='<p id="ps"></p><div></div>';const s=()=>$('ps').textContent=ps[1]?`صح ${ps[0]} من ${ps[1]}`:'كل موقف له جواب واحد وشرح.';s();D[pk]($('pq').lastChild,pdrill,ok=>{ps[1]++;ok&&ps[0]++;s()})}
 let dk='win',sc=[0,0];
 function drill(){seg($('kinds'),[['win','من يأكل؟'],['legal','وش ألعب؟'],['count','عدّ الأبناط'],['proj','المشاريع']],dk,k=>{dk=k;sc=[0,0];drill()});
  $('dq').innerHTML='<p id="sc"></p><div></div>';const s=()=>$('sc').textContent=sc[1]?`صح ${sc[0]} من ${sc[1]}`:'اختر الإجابة ويطلع لك الشرح.';s();D[dk]($('dq').lastChild,drill,ok=>{sc[1]++;ok&&sc[0]++;s()})}
 
 // اللعب
-let set={lv:'3',sp:'1',snd:'on'};try{set={...set,...JSON.parse(localStorage.getItem('baloot-set')||'{}')}}catch{}
+let set={lv:'3',sp:'1',snd:'on',sig:'on'};try{set={...set,...JSON.parse(localStorage.getItem('baloot-set')||'{}')}}catch{}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let G=NG(),tm=0,hint='',wait=false,wn=-1,fresh='',deal=true,ev=null,gone=-1,lastT=null,pane='';
 const PF=['','J','K','J'],spd=n=>n*({0:1.6,1:1,2:.55}[set.sp]);
@@ -368,7 +435,7 @@ function more(){const M=$('more');for(const k of['last','hist','set'])$('t-'+k).
  if(!pane){M.innerHTML='';return}
  if(pane==='last')M.innerHTML=`<div class="sheet">${lastT&&G.seen.length?trick(lastT.tr)+`<p>${lastT.say}</p>`:'ما فيه أكلة سابقة في هذي الجولة.'}</div>`;
  if(pane==='hist')M.innerHTML=`<div class="sheet">${G.hist.length?`<table><tr><th>الجولة</th><th>لنا</th><th>لهم</th></tr>${G.hist.map((x,i)=>`<tr><td>${i+1}. ${x.l}</td><td>${x.g[0]}</td><td>${x.g[1]}</td></tr>`).join('')}<tr><td><b>المجموع</b></td><td><b>${G.us}</b></td><td><b>${G.th}</b></td></tr></table>`:'النشرة فاضية: تنكتب بعد أول جولة.'}</div>`;
- if(pane==='set'){M.innerHTML='<div class="sheet"><div class="set"><b>المستوى</b><div class="seg"></div></div><div class="set"><b>السرعة</b><div class="seg"></div></div><div class="set"><b>الصوت</b><div class="seg"></div></div><button class="btn alt" id="new">ابدأ صكّة من جديد</button></div>';const S=M.querySelectorAll('.seg'),f=k=>v=>{set[k]=v;keep('baloot-set',set);more()};seg(S[0],[['1','مبتدئ'],['2','متوسط'],['3','محترف']],set.lv,f('lv'));seg(S[1],[['0','هادية'],['1','عادية'],['2','سريعة']],set.sp,f('sp'));seg(S[2],[['on','يعمل'],['off','مغلق']],set.snd,f('snd'));$('new').onclick=()=>{G=NG();pane='';begin();scrollTo(0,0)}}}
+ if(pane==='set'){M.innerHTML='<div class="sheet"><div class="set"><b>المستوى</b><div class="seg"></div></div><div class="set"><b>السرعة</b><div class="seg"></div></div><div class="set"><b>الصوت</b><div class="seg"></div></div><div class="set"><b>ترجمة تهريب خويك</b><div class="seg"></div></div><button class="btn alt" id="new">ابدأ صكّة من جديد</button></div>';const S=M.querySelectorAll('.seg'),f=k=>v=>{set[k]=v;keep('baloot-set',set);more()};seg(S[0],[['1','مبتدئ'],['2','متوسط'],['3','محترف']],set.lv,f('lv'));seg(S[1],[['0','هادية'],['1','عادية'],['2','سريعة']],set.sp,f('sp'));seg(S[2],[['on','يعمل'],['off','مغلق']],set.snd,f('snd'));seg(S[3],[['on','تظهر'],['off','أقرأها بنفسي']],set.sig,f('sig'));$('new').onclick=()=>{G=NG();pane='';begin();scrollTo(0,0)}}}
 for(const k of['last','hist','set'])$('t-'+k).onclick=()=>{pane=pane===k?'':k;more();if(pane)$('more').scrollIntoView({block:'nearest'})};
 function begin(){clearTimeout(tm);hint='';wn=gone=-1;wait=false;deal=true;ev=null;lastT=null;teach('توزّع الورق. شوف المشترى وانتظر دورك.');snd(.7);go();scrollTo(0,0)}
 const brain=p=>p===2?(set.lv==='3'?3:2):+set.lv;
@@ -384,22 +451,22 @@ function go(){clearTimeout(tm);keep('baloot-game',G);if(cur!=='#play'||wait){dra
  tm=setTimeout(()=>{const p=G.turn,k=brain(p);
   if(G.ph==='bid'){const x=k===3?evBid(G,p):advBid(G.h[p],G.up,G.round,G.pend);act(p,x.a,x.s)}
   else if(G.ph==='dbl'){const x=k===1?{}:dblAdv(G,p);raise(p,x.up,x.lock)}
-  else{const ok=legal(G.h[p],G.tr,G.t,G.seen,G.lock).ok;put(p,k===1&&Math.random()<.35?pick(ok):k===3&&ok.length>1?top1(evPlay(G,p)):advise(G,p).c)}},spd(750))}
+  else{const ok=legal(G.h[p],G.tr,G.t,G.seen,G.lock).ok;const got=p===2&&!G.tr.length?wish(G,0):null,c=k===1&&Math.random()<.35?pick(ok):k===3&&ok.length>1?smart(G,p):k===2&&ok.length>1&&team(G,p).length?smart(G,p,40):advise(G,p).c;if(got&&got.ss.includes(su(c)))G.note=`خويك فهم تهريبك ورجع لك ${SN[su(c)]}. `;put(p,c)}},spd(750))}
 function act(p,a,s){bid(G,p,a,s);if(/play|dbl/.test(G.ph)){deal=true;snd(.7);const m=G.pl[0];teach(`${a==='ash'?WHO[p]+' قال أشكل، والورقة راحت لـ'+(G.b?WHO[G.b]:'ك')+'. ':''}${WHO[G.b]} ${G.b?'اشترى':'اشتريت'} ${G.t?'حكم '+SN[G.t]:'صن'}.`);G.note=G.say+(m.length?` معك مشروع: <b>${m.map(x=>PN[x.n]).join(' و')}</b>! `:' ')}else teach(`${WHO[p]}: ${G.bids[p]||'بس'}`);go()}
 function raise(p,up,lock){dbl(G,p,up,lock);if(up){snd(1.6);teach(`${WHO[p]}: <b>${XN[G.x]}${G.lock?' مقفول':''}!</b>`);G.note=G.say+' '}go()}
-function put(p,c){hint='';fresh=c;snd();const m=play(G,p,c);if(m){G.note=m;teach(WHO[p]+': '+m)}
+function put(p,c){hint='';fresh=c;snd();const m=play(G,p,c);if(m){G.note=m;teach(WHO[p]+': '+m)}else if(p===2&&G.note)teach(G.note);
  if(G.tr.length<4){go();return}
  wait=true;const b=best(G.tr,G.t);wn=b.p;const n=G.tr.reduce((a,x)=>a+pt(x.c,G.t),0),last=G.won[0]+G.won[1]===7;teach(`${m}${b.p?WHO[b.p]+' أكلها':'أكلتها أنت'} بـ${nm(b.c)}: <b>${n}</b> بنط${last?' + 10 للأرض':''}.`);lastT={tr:[...G.tr],say:G.say};clearTimeout(tm);draw();tm=setTimeout(sweep,spd(1500))}
 function sweep(){$('felt').className='g'+best(G.tr,G.t).p;tm=setTimeout(settle,320)}
-function settle(){const f=!(G.won[0]+G.won[1]);close(G);wait=false;wn=gone=-1;
- if(f&&G.pw>=0){const o=[G.pw,G.pw+2].filter(q=>G.pl[q].length).map(q=>`${WHO[q]}: ${G.pl[q].map(x=>PN[x.n]+' ('+x.cs.map(nm).join('، ')+')').join(' و')}`).join('؛ ');G.note=`المشاريع المحسوبة ${G.pw?'لهم':'لنا'}: ${o}. `;teach(G.note)}
+function settle(){const f=!(G.won[0]+G.won[1]),sg=set.sig==='on'&&G.tr.some(x=>x.p===2&&((G.dc||[])[2]||[]).some(d=>d.c===x.c))?wish(G,2):null;close(G);if(sg&&!G.res)G.note=(G.note||'')+`<b>خويك:</b> ${sg.why}. `;wait=false;wn=gone=-1;
+ if(f&&G.pw>=0){const o=[G.pw,G.pw+2].filter(q=>G.pl[q].length).map(q=>`${WHO[q]}: ${G.pl[q].map(x=>PN[x.n]+' ('+x.cs.map(nm).join('، ')+')').join(' و')}`).join('؛ ');G.note=(G.note||'')+`المشاريع المحسوبة ${G.pw?'لهم':'لنا'}: ${o}. `;teach(G.note)}
  if(G.res){G.hist.push({g:G.res.g,l:`${G.t?'حكم':'صن'} ${WHO[G.b]}${G.x>1?' '+XN[G.x]:''}${G.res.kb>=0?' كبوت':''}`});teach(G.ph==='over'?'انتهت الصكّة.':'انتهت الجولة. هذي النشرة:')}go()}
 
 let cur=location.hash;
-function route(){const h=cur.slice(1)||'learn',m=h.match(/^lesson-([1-7])$/),v=m?'lesson':/^(drill|play)$/.test(h)?h:'learn';for(const x of['learn','lesson','drill','play'])$('v-'+x).hidden=x!==v;
- document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(v==='lesson'?'learn':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+function route(){const h=cur.slice(1)||'learn',m=h.match(/^lesson-([1-9]|1[0-2])$/),v=m?'lesson':/^(drill|pro|play)$/.test(h)?h:'learn';for(const x of['learn','lesson','drill','pro','play'])$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(v==='lesson'?m[1]>N1?'pro':'learn':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(m){if(li!==m[1]-1||!$('v-lesson').innerHTML||sp>=L[li].s.length+L[li].q.length){if(li!==m[1]-1||sp>=L[li].s.length+L[li].q.length){sp=0;ans={}}li=m[1]-1}lesson()}
- if(v==='learn')list();if(v==='drill'&&!$('dq').innerHTML)drill();if(v==='play'){if(wait){draw();clearTimeout(tm);tm=setTimeout(sweep,1200)}else go()}else clearTimeout(tm);scrollTo(0,0)}
+ if(/learn|pro/.test(v))list();if(v==='pro'&&!$('pq').innerHTML)pdrill();if(v==='drill'&&!$('dq').innerHTML)drill();if(v==='play'){if(wait){draw();clearTimeout(tm);tm=setTimeout(sweep,1200)}else go()}else clearTimeout(tm);scrollTo(0,0)}
 addEventListener('hashchange',()=>{if(location.hash!==cur){cur=location.hash;route()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();cur=a.getAttribute('href');try{location.hash=cur}catch{}route()});
 const start=d=>{let o=null;try{o=JSON.parse(localStorage.getItem('baloot-game'))}catch{}if(d){li=d.li||0;sp=d.sp||0}const g=d?.G?.v===2?d.G:o;if(g?.v===2&&(g.b>=0||g.hist?.length||g.us)){G=g;wait=G.tr.length===4;deal=false}else teach('توزّع الورق. شوف المشترى وانتظر دورك.');route()};
